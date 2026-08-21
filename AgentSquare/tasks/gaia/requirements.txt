@@ -1,0 +1,18 @@
+openai>=1.43.0,<2.0
+python-dotenv>=1.0.0
+tenacity>=8.2.0
+requests>=2.32.0
+pandas>=1.5.0
+Pillow>=10.0.0
+pyarrow>=15.0.0
+
+# GAIA attachment and web-tool support
+pypdf>=4.0.0
+pdfminer.six>=20231228
+python-docx>=1.1.0
+python-pptx>=0.6.23
+pytesseract>=0.3.10
+openpyxl>=3.1.0
+xlrd>=2.0.1
+youtube-transcript-api>=0.6.2
+faster-whisper>=1.0.0,<2.0

@@ -1,151 +1,99 @@
-*.jpg
-*.jpeg
-*.sh
-*.log
-.env.*
-*/downloads/
-*/downloads_folder/
-*.jsonl
-*.parquet
-*.pdf
-*.pt
-*.pth
-*.bin
-*.safetensors
-unit_test/
-downloads_folder
-logs
-tmp
-temp_extract/
-wandb
-data/
+# Secrets
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env_template
 
-# Apple
-.DS_Store
+# Python/editor caches
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.DS_Store
+**/.vscode/
+**/.idea/
+**/.ipynb_checkpoints/
 
-# VS Code
-.vscode
+# SCOPE-Agent runtime data and outputs
+ScopeAgent/example/scopeagent_deep_research/data/gaia/
+ScopeAgent/example/scopeagent_deep_research/output/
+ScopeAgent/example/scopeagent_deep_research/downloads/
+ScopeAgent/example/scopeagent_deep_research/tmp/
+ScopeAgent/example/scopeagent_deep_research/temp_extract/
+ScopeAgent/**/downloads_folder/
+ScopeAgent/**/logs/
+ScopeAgent/**/tmp/
+ScopeAgent/**/temp_extract/
+ScopeAgent/**/wandb/
+ScopeAgent/**/data/
+ScopeAgent/**/unit_test/
+ScopeAgent/**/archive/
+ScopeAgent/**/savedir/
+ScopeAgent/**/tool_output/
 
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
-*.zip
-*.xlsx
+# SCOPE-Agent local outputs intentionally excluded by its original policy
+ScopeAgent/**/*.jpg
+ScopeAgent/**/*.jpeg
+ScopeAgent/**/*.sh
+ScopeAgent/**/*.log
+ScopeAgent/**/*.jsonl
+ScopeAgent/**/*.pdf
+ScopeAgent/**/*.zip
+ScopeAgent/**/*.xlsx
 
-# C extensions
-*.so
+# Common model and experiment artifacts
+**/*.safetensors
+**/*.pt
+**/*.pth
+**/*.bin
+**/*.parquet
 
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-node_modules/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
-
-# PyInstaller
-*.manifest
-*.spec
-
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
-
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.nox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.py,cover
-.hypothesis/
-.pytest_cache/
-cover/
-uv.lock
-
-# Translations
-*.mo
-*.pot
-
-# PyBuilder
-.pybuilder/
-target/
-
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# IPython
-profile_default/
-ipython_config.py
-.docs/source/*
-
-# pdm
-.pdm.toml
-.pdm-python
-.pdm-build/
-
-# PEP 582
-__pypackages__/
-
-# Celery stuff
-celerybeat-schedule
-celerybeat.pid
-
-# SageMath parsed files
-*.sage.py
-
-# Environments
-.env
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
-
-# mkdocs documentation
-/site
-
-# mypy
-.mypy_cache/
-.dmypy.json
-dmypy.json
-
-# Pyre type checker
-.pyre/
-
-# pytype static type analyzer
-.pytype/
-
-# Cython debug symbols
-cython_debug/
-
-# PyCharm
-.idea/
-
-# Interpreter
-interpreter_workspace/
-
-# Archive
-archive/
-savedir/
-output/
-tool_output/
+# Build, packaging, coverage and local environments
+**/.Python
+**/build/
+**/develop-eggs/
+**/dist/
+**/eggs/
+**/.eggs/
+**/lib/
+**/lib64/
+**/parts/
+**/sdist/
+**/var/
+**/wheels/
+**/share/python-wheels/
+**/node_modules/
+**/*.egg-info/
+**/.installed.cfg
+**/*.egg
+**/MANIFEST
+**/*.so
+**/*.manifest
+**/*.spec
+**/.tox/
+**/.nox/
+**/.coverage
+**/.coverage.*
+**/.cache/
+**/htmlcov/
+**/coverage.xml
+**/nosetests.xml
+**/*.cover
+**/*.py,cover
+**/.hypothesis/
+**/.venv/
+**/venv/
+**/env/
+**/ENV/
+**/env.bak/
+**/venv.bak/
+**/.pyre/
+**/.pytype/
+**/.pdm.toml
+**/.pdm-python
+**/.pdm-build/
+**/__pypackages__/
+**/cython_debug/
+**/interpreter_workspace/

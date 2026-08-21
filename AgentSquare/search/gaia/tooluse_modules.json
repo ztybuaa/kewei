@@ -1,0 +1,37 @@
+[
+    {
+        "thought": "Do not use tooluse module - let reasoning module handle tool selection",
+        "name": "None",
+        "module type": "tooluse",
+        "code": "None",
+        "performance": 0.5
+    },
+    {
+        "thought": "Input task to tooluse module and directly suggest tool",
+        "name": "IO",
+        "module type": "tooluse",
+        "code": "class TooluseIO(TooluseBase):\n    def __call__(self, task_type: str, tool_instruction: str, feedback_previous_tools: str) -> str:\n        prompt = f'Given this task, suggest the best tool to use.\\nTask: {tool_instruction}\\nAvailable: web_search, python, fetch_url, wikipedia_api, calculator\\nTool:'\n        return llm_response(prompt=prompt, model=self.llm_type, temperature=0.1)",
+        "performance": 0.45
+    },
+    {
+        "thought": "Use web search API (Serper) for GAIA information retrieval",
+        "name": "Serper",
+        "module type": "tooluse",
+        "code": "class TooluseSerper(TooluseBase):\n    def __call__(self, task_type: str, tool_instruction: str, feedback_previous_tools: str) -> str:\n        if 'search' in tool_instruction.lower():\n            return 'web_search'\n        return None",
+        "performance": 0.52
+    },
+    {
+        "thought": "LLM-based tool selection considering task requirements and previous feedback",
+        "name": "Selection",
+        "module type": "tooluse",
+        "code": "class TooluseSelection(TooluseBase):\n    def __call__(self, task_type: str, tool_instruction: str, feedback_previous_tools: str) -> str:\n        prompt = f'''Select the best tool for this task.\\n\\nTask: {tool_instruction}\\nPrevious results: {feedback_previous_tools}\\n\\nAvailable tools:\\n- web_search: Search the web\\n- python: Run Python code\\n- fetch_url: Get webpage content\\n- wikipedia_api: Get Wikipedia article\\n- calculator: Math calculation\\n\\nBest tool:'''\n        return llm_response(prompt=prompt, model=self.llm_type, temperature=0.1)",
+        "performance": 0.48
+    },
+    {
+        "thought": "GAIA-specific tool hints based on keyword matching",
+        "name": "GAIA",
+        "module type": "tooluse",
+        "code": "class TooluseGAIA(TooluseBase):\n    def __call__(self, task_type: str, tool_instruction: str, feedback_previous_tools: str) -> str:\n        inst = tool_instruction.lower()\n        if 'calculate' in inst or 'compute' in inst:\n            return 'Hint: Use python or calculator'\n        if 'search' in inst or 'find' in inst:\n            return 'Hint: Use web_search'\n        if 'wikipedia' in inst:\n            return 'Hint: Use wikipedia_api'\n        return None",
+        "performance": 0.5
+    }
+]

@@ -1,0 +1,37 @@
+[
+    {
+        "thought": "Do not use memory module",
+        "name": "None",
+        "module type": "memory",
+        "code": "None",
+        "performance": 0
+    },
+    {
+        "thought": "Store QA trajectories and retrieve by question similarity for GAIA",
+        "name": "DILU",
+        "module type": "memory",
+        "code": "class MemoryDILU(MemoryBase):\n    def retriveMemory(self, query_scenario: str) -> str:\n        question = self._extract_question(query_scenario)\n        if self.scenario_memory._collection.count() == 0:\n            return ''\n        results = self.scenario_memory.similarity_search_with_score(question, k=1)\n        return results[0][0].metadata.get('trajectory', '') if results else ''\n\n    def addMemory(self, current_situation: str) -> None:\n        question = self._extract_question(current_situation)\n        doc = Document(page_content=question, metadata={'question': question, 'trajectory': current_situation})\n        self.scenario_memory.add_documents([doc])",
+        "performance": 0.55
+    },
+    {
+        "thought": "Store trajectories and use LLM to rank relevance for GAIA questions",
+        "name": "Generative",
+        "module type": "memory",
+        "code": "class MemoryGenerative(MemoryBase):\n    def retriveMemory(self, query_scenario: str) -> str:\n        question = self._extract_question(query_scenario)\n        if self.scenario_memory._collection.count() == 0:\n            return ''\n        results = self.scenario_memory.similarity_search_with_score(question, k=3)\n        scores = [self._score_relevance(r[0].metadata['trajectory'], query_scenario) for r in results]\n        return results[scores.index(max(scores))][0].metadata['trajectory']",
+        "performance": 0.52
+    },
+    {
+        "thought": "Store trajectories and generate strategic plans from similar experiences",
+        "name": "TP",
+        "module type": "memory",
+        "code": "class MemoryTP(MemoryBase):\n    def retriveMemory(self, query_scenario: str) -> str:\n        question = self._extract_question(query_scenario)\n        if self.scenario_memory._collection.count() == 0:\n            return ''\n        results = self.scenario_memory.similarity_search_with_score(question, k=1)\n        if not results:\n            return ''\n        plan = self._generate_plan(results[0][0].metadata['trajectory'], query_scenario)\n        return f'Strategy from similar question: {plan}'",
+        "performance": 0.48
+    },
+    {
+        "thought": "Store and summarize trajectories for efficient retrieval in GAIA",
+        "name": "Voyager",
+        "module type": "memory",
+        "code": "class MemoryVoyager(MemoryBase):\n    def retriveMemory(self, query_scenario: str) -> str:\n        question = self._extract_question(query_scenario)\n        if self.scenario_memory._collection.count() == 0:\n            return ''\n        results = self.scenario_memory.similarity_search_with_score(question, k=1)\n        return results[0][0].metadata.get('trajectory', '') if results else ''\n\n    def addMemory(self, current_situation: str) -> None:\n        summary = self._summarize(current_situation)\n        doc = Document(page_content=summary, metadata={'summary': summary, 'trajectory': current_situation})\n        self.scenario_memory.add_documents([doc])",
+        "performance": 0.58
+    }
+]
