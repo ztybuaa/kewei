@@ -1,0 +1,13 @@
+name: oa
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - git
+  - ffmpeg
+  - libsndfile
+  - pip:
+      - -e .
+      - -r example/scopeagent_deep_research/requirements.txt
