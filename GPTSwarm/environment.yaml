@@ -1,0 +1,10 @@
+name: swarm
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      # Install this checkout and the dependencies declared in pyproject.toml.
+      - -e .

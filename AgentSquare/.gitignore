@@ -1,0 +1,39 @@
+# Python bytecode and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Experiment outputs and service caches
+wandb/
+**/results/
+**/logs/
+tasks/gaia/db/
+tasks/gaia/hf_cache/
+tasks/gaia/memory/
+gaia_zip_cache/
+search/gaia/agent_search_output/
+search/gaia/output_*.jsonl
+
+# GAIA is gated runtime data, not source code.
+tasks/gaia/data/gaia/
+
+# One-off files produced by web/file tools
+tasks/gaia/arxiv_search.html
+search/gaia/*.html
+search/gaia/*.txt
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Quarantined payloads stay local; the manifest remains versioned.
+cleanup_staging/files/

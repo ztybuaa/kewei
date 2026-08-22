@@ -1,0 +1,44 @@
+[
+    {
+        "thought": "Do not use planning module",
+        "name": "None",
+        "module type": "planning",
+        "code": "None",
+        "performance": 0
+    },
+    {
+        "thought": "Input the task description to a LLM and directly output the sub-tasks for GAIA question answering",
+        "name": "IO",
+        "module type": "planning",
+        "code": "class PlanningIO(PlanningBase):\n    def __call__(self, task_type: str, task_description: str, feedback: str = '') -> List[Dict]:\n        prompt = f'''You are a planner for GAIA benchmark tasks. Break down this question into 2-4 sequential sub-tasks.\n\nQuestion: {task_description}\n\nOutput format:\n1. {{\"reasoning instruction\": \"First step description\", \"tool instruction\": \"Suggested tool: web_search/python/etc\"}}\n2. {{\"reasoning instruction\": \"Second step\", \"tool instruction\": \"...\"}}\n...'''\n        response = llm_response(prompt=prompt, model=self.llm_type, temperature=0.1)\n        return self._parse_plan(response)",
+        "performance": 0.5
+    },
+    {
+        "thought": "Input a task description in a LLM and output sub-goals for multi-step GAIA reasoning tasks",
+        "name": "DEPS",
+        "module type": "planning",
+        "code": "class PlanningDEPS(PlanningBase):\n    def __call__(self, task_type: str, task_description: str, feedback: str = '') -> List[Dict]:\n        prompt = f'''You are an expert planner. Generate sequences of sub-goals for this GAIA question.\nThink about what information needs to be gathered and in what order.\n\nQuestion: {task_description}\n\nFor each sub-goal, specify:\n1. What to find/compute\n2. Which tool to use (web_search, python, fetch_url, etc.)\n\nOutput 2-4 sub-goals.'''\n        response = llm_response(prompt=prompt, model=self.llm_type, temperature=0.1)\n        return self._parse_plan(response)",
+        "performance": 0.45
+    },
+    {
+        "thought": "Create a minimal todo list focusing on task dependencies for GAIA tool-based question answering",
+        "name": "OPENAGI",
+        "module type": "planning",
+        "code": "class PlanningOPENAGI(PlanningBase):\n    def __call__(self, task_type: str, task_description: str, feedback: str = '') -> List[Dict]:\n        prompt = f'''You are an expert planner for GAIA benchmark tasks.\nCreate a minimal to-do list to answer this question.\n\nQuestion: {task_description}\n\nRules:\n- Keep the list as SHORT as possible (2-4 items)\n- Each item should be ONE specific action\n- Consider tool dependencies (e.g., search before analyze)\n\nOutput format:\n1. {{\"reasoning instruction\": \"action\", \"tool instruction\": \"tool_name\"}}'''\n        response = llm_response(prompt=prompt, model=self.llm_type, temperature=0.1)\n        return self._parse_plan(response)",
+        "performance": 0.42
+    },
+    {
+        "thought": "Generate subgoals with focus on information gathering for complex GAIA questions",
+        "name": "Voyager",
+        "module type": "planning",
+        "code": "class PlanningVoyager(PlanningBase):\n    def __call__(self, task_type: str, task_description: str, feedback: str = '') -> List[Dict]:\n        prompt = f'''You are a helpful assistant that generates subgoals for GAIA tasks.\n\nQuestion: {task_description}\n\nDecompose into subgoals that:\n1. Can be completed sequentially\n2. Each uses ONE tool\n3. Build towards the final answer\n\nOutput 2-4 subgoals with tool suggestions.'''\n        response = llm_response(prompt=prompt, model=self.llm_type, temperature=0.1)\n        return self._parse_plan(response)",
+        "performance": 0.38
+    },
+    {
+        "thought": "GAIA-specific planning that analyzes question type and recommends appropriate search strategy",
+        "name": "GAIA",
+        "module type": "planning",
+        "code": "class PlanningGAIA(PlanningBase):\n    def __call__(self, task_type: str, task_description: str, feedback: str = '') -> List[Dict]:\n        prompt = f'''Analyze this GAIA question and create a plan.\n\nQuestion: {task_description}\n\nFirst identify:\n- Question type (factual/calculation/multi-hop)\n- Required information sources\n- Computation needs\n\nThen output 2-4 sub-tasks with tool recommendations.\nAvailable tools: web_search, python, fetch_url, wikipedia_api, calculator'''\n        response = llm_response(prompt=prompt, model=self.llm_type, temperature=0.1)\n        return self._parse_plan(response)",
+        "performance": 0.55
+    }
+]

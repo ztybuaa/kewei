@@ -1,0 +1,58 @@
+[
+    {
+        "thought": "Directly reason with problem as input and output the action for GAIA tasks",
+        "name": "IO",
+        "module type": "reasoning",
+        "code": "class ReasoningIO(ReasoningBase):\n    def __call__(self, task_description: str, feedback: str = '') -> str:\n        prompt = self._build_gaia_prompt(task_description, strategy='io')\n        return llm_response(prompt=prompt, model=self.llm_type, temperature=0.1)",
+        "performance": 0.4
+    },
+    {
+        "thought": "Chain-of-thought reasoning for GAIA: think step by step before deciding action",
+        "name": "COT",
+        "module type": "reasoning",
+        "code": "class ReasoningCOT(ReasoningBase):\n    def __call__(self, task_description: str, feedback: str = '') -> str:\n        prompt = self._build_gaia_prompt(task_description, strategy='cot')\n        return llm_response(prompt=prompt, model=self.llm_type, temperature=0.1)",
+        "performance": 0.5
+    },
+    {
+        "thought": "Self-consistency: generate multiple reasoning paths and vote for best action",
+        "name": "COTSC",
+        "module type": "reasoning",
+        "code": "class ReasoningCOTSC(ReasoningBase):\n    def __call__(self, task_description: str, feedback: str = '') -> str:\n        prompt = self._build_gaia_prompt(task_description, strategy='cot')\n        results = llm_response(prompt=prompt, model=self.llm_type, temperature=0.7, n=5)\n        return Counter(results).most_common(1)[0][0]",
+        "performance": 0.48
+    },
+    {
+        "thought": "Tree-of-thought: explore multiple paths and vote for best option",
+        "name": "TOT",
+        "module type": "reasoning",
+        "code": "class ReasoningTOT(ReasoningBase):\n    def __call__(self, task_description: str, feedback: str = '') -> str:\n        prompt = self._build_gaia_prompt(task_description, strategy='cot')\n        candidates = llm_response(prompt=prompt, model=self.llm_type, temperature=0.7, n=3)\n        return self._vote_best(task_description, candidates)",
+        "performance": 0.52
+    },
+    {
+        "thought": "Self-refine: generate action then verify format and content",
+        "name": "SelfRefine",
+        "module type": "reasoning",
+        "code": "class ReasoningSelfRefine(ReasoningBase):\n    def __call__(self, task_description: str, feedback: str = '') -> str:\n        prompt = self._build_gaia_prompt(task_description, strategy='cot')\n        result = llm_response(prompt=prompt, model=self.llm_type, temperature=0.1)\n        return self.refine(result)",
+        "performance": 0.55
+    },
+    {
+        "thought": "Role-playing as expert assistant for GAIA question answering",
+        "name": "DILU",
+        "module type": "reasoning",
+        "code": "class ReasoningDILU(ReasoningBase):\n    def __call__(self, task_description: str, feedback: str = '') -> str:\n        messages = [{'role': 'system', 'content': 'You are an expert AI assistant for GAIA benchmark.'}, {'role': 'user', 'content': self._build_gaia_prompt(task_description, 'cot')}]\n        return llm_response(prompt=messages, model=self.llm_type, temperature=0.1)",
+        "performance": 0.52
+    },
+    {
+        "thought": "Step-back: first think about high-level strategy before action",
+        "name": "StepBack",
+        "module type": "reasoning",
+        "code": "class ReasoningStepBack(ReasoningBase):\n    def __call__(self, task_description: str, feedback: str = '') -> str:\n        strategy = self._get_strategy(task_description)\n        prompt = self._build_gaia_prompt(task_description, 'cot') + f'\\nStrategy: {strategy}'\n        return llm_response(prompt=prompt, model=self.llm_type, temperature=0.1)",
+        "performance": 0.48
+    },
+    {
+        "thought": "ReAct-style reasoning with explicit thought-action-observation loop",
+        "name": "ReAct",
+        "module type": "reasoning",
+        "code": "class ReasoningReAct(ReasoningBase):\n    def __call__(self, task_description: str, feedback: str = '') -> str:\n        prompt = self._build_gaia_prompt(task_description, strategy='react')\n        return llm_response(prompt=prompt, model=self.llm_type, temperature=0.1)",
+        "performance": 0.58
+    }
+]

@@ -1,0 +1,13 @@
+name: square
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - ffmpeg
+  - poppler
+  - tesseract
+  - pip:
+      - -r requirements.txt
+      - -r tasks/gaia/requirements.txt
